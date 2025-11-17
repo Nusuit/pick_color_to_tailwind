@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pastel Gradient Extractor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div class="app__title">
+          <h1>Pastel Extractor</h1>
+        </div>
+        <div class="app__actions">
+          <button
+            class="header__icon-btn"
+            id="eyedropperBtn"
+            type="button"
+            title="Pick color from anywhere"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16.5 3.5l4 4-9 9H7.5v-4.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M7.5 12.5l4 4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Color picker</span>
+          </button>
+
+          <button class="header__action" id="openDocsBtn" title="Tailwind docs">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 5v14m7-7H5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Tailwind docs
+          </button>
+        </div>
+      </header>
+
+      <main class="panel-stack">
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="meta-label">Dominant colors of</p>
+              <h2 id="siteName">demo site</h2>
+            </div>
+            <button class="ghost-btn ghost-btn--small" id="scanScreenBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 7h4m8 0h4m-12 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m4 0v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7m4 6h8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Scan screen
+            </button>
+          </div>
+
+          <div class="highlight-grid" id="highlightList"></div>
+          <input type="color" id="manualColorInput" class="color-input" value="#c0d8f4" />
+
+          <div class="tailwind-output">
+            <p class="meta-label">Tailwind syntax</p>
+            <h3 id="tailwindSyntax">bg-[#c0d8f4]</h3>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__heading">
+            <div>
+              <p class="meta-label">Tailwind config</p>
+              <h2>Tokens</h2>
+            </div>
+          </div>
+          <pre class="code-block" id="configSnippet"></pre>
+        </section>
+      </main>
+
+      <footer class="panel actions actions--primary">
+        <button class="cta primary" id="copyTailwindBtnMain">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M8 7V5a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2h-1M8 7h7V3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="3.5"
+              y="7.5"
+              width="11"
+              height="13"
+              rx="2"
+              ry="2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+          Copy Tailwind class
+        </button>
+        <button class="cta primary" id="copyHexBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 6v12m6-6H6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Copy #C0D8F4
+        </button>
+      </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

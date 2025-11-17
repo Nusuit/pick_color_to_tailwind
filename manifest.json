@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Pastel Extractor",
+  "version": "1.0.0",
+  "description": "Scan any page for pastel-friendly gradients and instantly copy Tailwind-ready tokens.",
+  "icons": {
+    "16": "assets/icons/extract_color.png",
+    "32": "assets/icons/extract_color.png",
+    "48": "assets/icons/extract_color.png",
+    "128": "assets/icons/extract_color.png"
+  },  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/extract_color.png",
+      "32": "assets/icons/extract_color.png",
+      "48": "assets/icons/extract_color.png",
+      "128": "assets/icons/extract_color.png"
+    },
+    "default_title": "Pastel Gradient Extractor"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

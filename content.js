@@ -70,7 +70,6 @@ const buildPalette = () => {
       colorSet.add(hex);
       colors.push(hex);
     }
-
     count += 1;
   }
 
